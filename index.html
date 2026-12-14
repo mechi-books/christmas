@@ -30,6 +30,18 @@
   </head>
   <body>
 
+    <!-- ============ ПОСТЕР ============ -->
+    <section class="poster-wrap" aria-label="Коледен подаръчен комплект „Весели празници“">
+      <picture>
+        <source srcset="assets/img/poster.webp" type="image/webp">
+        <img class="poster" src="assets/img/poster.png" width="2134" height="5373" alt="Коледен подаръчен комплект „Весели празници“ — 5 изненади в една кутия" fetchpriority="high">
+      </picture>
+      <div class="snow" aria-hidden="true">
+        <span class="flake">❄</span><span class="flake">❅</span><span class="flake">❄</span><span class="flake">❅</span><span class="flake">❄</span>
+      </div>
+      <a class="hotspot" href="checkout.html" aria-label="Поръчай комплекта" title="Поръчай комплекта"></a>
+    </section>
+
     <header class="topbar" id="topbar">
       <div class="topbar__in">
         <a class="brand" href="#top" aria-label="Мечи за приятели">
@@ -312,6 +324,15 @@
   var onScroll = function () { bar.classList.toggle('is-scrolled', window.scrollY > 24); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  var poster = document.querySelector('.poster-wrap');
+  if (poster) {
+    var onPoster = function () {
+      document.documentElement.classList.toggle('poster-under', window.scrollY < poster.offsetHeight - 90);
+    };
+    window.addEventListener('scroll', onPoster, { passive: true });
+    onPoster();
+  }
 
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {
