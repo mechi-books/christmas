@@ -448,17 +448,20 @@ section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
 .poster-wrap{position:relative;background:#dceefa;line-height:0}
 .poster-wrap picture{display:block}
 .poster{display:block;width:100%;height:auto}
-/* снежинки по целия сайт */
-.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:80}
+/* снежинки — във всяка секция, зад съдържанието */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .flake{
-  position:absolute;top:-8vh;color:#fff;text-shadow:0 0 6px #78a9cf;
+  position:absolute;top:-40px;color:#fff;
   text-shadow:0 0 6px #78a9cf,0 0 2px rgba(90,140,190,.9);
   animation:fall linear infinite;will-change:transform;
 }
-@keyframes fall{to{transform:translate3d(var(--drift,0px),118vh,0) rotate(300deg)}}
+@keyframes fall{to{transform:translate3d(var(--drift,0px),var(--fall,120vh),0) rotate(300deg)}}
+.poster-wrap .snow{z-index:1}
+.hero,.problem,.kit,.perks,.guarantee,.ctaband,.faq,.final,.footer,
+.co-hero,.co-main,.co-kit,.co-faq{position:relative;isolation:isolate}}
 /* прозрачна зона върху нарисувания бутон */
 .hotspot{
-  position:absolute;left:27%;top:76.5%;width:48%;height:7.4%;
+  position:absolute;z-index:2;left:27%;top:76.5%;width:48%;height:7.4%;
   border-radius:50px;display:block;cursor:pointer;
 }
 .hotspot:focus-visible{outline:4px solid #fff;outline-offset:3px}

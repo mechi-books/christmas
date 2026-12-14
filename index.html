@@ -32,6 +32,7 @@
 
     <!-- ============ ПОСТЕР ============ -->
     <section class="poster-wrap" aria-label="Коледен подаръчен комплект „Весели празници“">
+      <div class="snow" aria-hidden="true"></div>
       <picture>
         <source srcset="assets/img/poster.webp" type="image/webp">
         <img class="poster" src="assets/img/poster.jpg" width="1290" height="3248" alt="Коледен подаръчен комплект „Весели празници“ — 5 изненади в една кутия" fetchpriority="high">
@@ -57,6 +58,7 @@
 
       <!-- ============ 1. HERO ============ -->
       <section class="hero">
+        <div class="snow" aria-hidden="true"></div>
         <div class="hero__inner">
           <p class="pill"><span class="pill__dot"></span>За родители и учители на деца от 4 до 10 години</p>
 
@@ -91,6 +93,7 @@
 
       <!-- ============ 2. ПРОБЛЕМ ============ -->
       <section class="problem" id="problema">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow"><span></span>Проблемът</p>
           <h2 class="h2">Истинският проблем не е в цената,&nbsp;<br><em>а да успееш да намериш&nbsp;</em><br><em>качествените подаръци навреме.</em></h2>
@@ -133,6 +136,7 @@
 
       <!-- ============ 3. РЕШЕНИЕ ============ -->
       <section class="kit" id="kutiya">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow"><span></span>Решението</p>
           <h2 class="h2">„Празник в кутия“ — <em>5-в-1</em></h2>
@@ -194,6 +198,7 @@
 
       <!-- ============ 4. ТРИТЕ ПРЕДИМСТВА ============ -->
       <section class="perks">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow eyebrow--light"><span></span>Защо работи</p>
           <h2 class="h2 h2--light">Подаръкът не е предмет, <em>който се използва веднъж</em></h2>
@@ -206,6 +211,7 @@
 
       <!-- ============ 5. ГАРАНЦИЯ ============ -->
       <section class="guarantee">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap">
           <div class="gcard reveal">
             <span class="gcard__badge" aria-hidden="true">
@@ -223,6 +229,7 @@
 
       <!-- ============ 6. CTA ============ -->
       <section class="ctaband" id="porachka">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap">
           <div class="ctaband__inner reveal">
             <p class="ctaband__kicker">До 12 декември</p>
@@ -246,6 +253,7 @@
 
       <!-- ============ 7. FAQ ============ -->
       <section class="faq" id="faq">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap">
           <p class="eyebrow"><span></span>Въпроси</p>
           <h2 class="h2">Често задавани <em>въпроси</em></h2>
@@ -273,6 +281,7 @@
 
       <!-- ============ 8. ФИНАЛЕН CTA ============ -->
       <section class="final">
+        <div class="snow" aria-hidden="true"></div>
         <div class="wrap final__inner">
           <p class="eyebrow eyebrow--light"><span></span>До 12 декември</p>
           <h2 class="final__title">Ограничена серия от <em>500 комплекта</em></h2>
@@ -287,6 +296,7 @@
 
     <!-- ============ 9. FOOTER ============ -->
     <footer class="footer">
+      <div class="snow" aria-hidden="true"></div>
       <div class="wrap">
         <div class="footer__top">
           <div class="footer__brand">
@@ -344,28 +354,44 @@
 })();
 </script>
 
-    <div class="snow" id="snow" aria-hidden="true"></div>
-    <script>
-    (function () {
-      var host = document.getElementById('snow');
-      if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    
-      var glyphs = ['❄', '❅', '❆'];
-      var count = Math.max(24, Math.min(60, Math.round(window.innerWidth / 26)));
-    
+<script>
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var glyphs = ['❄', '❅', '❆'];
+  var hosts = document.querySelectorAll('.snow');
+
+  function build() {
+    hosts.forEach(function (host) {
+      host.innerHTML = '';
+      var h = host.offsetHeight;
+      if (!h) return;
+      host.style.setProperty('--fall', (h + 80) + 'px');
+      var count = Math.max(4, Math.min(12, Math.round(host.clientWidth / 150)));
       for (var i = 0; i < count; i++) {
         var f = document.createElement('span');
         f.className = 'flake';
-        f.textContent = glyphs[i % glyphs.length];
+        f.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
         f.style.left = (Math.random() * 100).toFixed(2) + '%';
-        f.style.fontSize = (10 + Math.random() * 16).toFixed(1) + 'px';
+        f.style.fontSize = (10 + Math.random() * 14).toFixed(1) + 'px';
         f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
-        f.style.animationDuration = (9 + Math.random() * 13).toFixed(2) + 's';
-        f.style.animationDelay = (-Math.random() * 22).toFixed(2) + 's';
-        f.style.setProperty('--drift', ((Math.random() * 2 - 1) * 80).toFixed(0) + 'px');
+        var dur = (h + 80) / (70 + Math.random() * 60);
+        f.style.animationDuration = dur.toFixed(2) + 's';
+        f.style.animationDelay = (-Math.random() * dur).toFixed(2) + 's';
+        f.style.setProperty('--drift', ((Math.random() * 2 - 1) * 70).toFixed(0) + 'px');
         host.appendChild(f);
       }
-    })();
-    </script>
-    </body>
+    });
+  }
+
+  build();
+
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(build, 250);
+  });
+})();
+</script>
+</body>
   </html>
