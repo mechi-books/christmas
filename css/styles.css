@@ -463,10 +463,8 @@ section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
 .hotspot{
   position:absolute;left:27%;top:76.5%;width:48%;height:7.4%;
   border-radius:50px;display:block;cursor:pointer;
-  transition:box-shadow .2s ease;
 }
-.hotspot:hover{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 26px rgba(255,255,255,.6)}
-.hotspot:focus{outline:4px solid #fff;outline-offset:3px}
+.hotspot:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media (max-width:650px){
   .hotspot{left:25%;top:78%;width:53%;height:8%}
 }
@@ -477,3 +475,15 @@ section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
 /* докато постерът е на екрана, фиксираната лента не му пречи */
 .topbar{transition:background .3s var(--ease),box-shadow .3s var(--ease),backdrop-filter .3s,transform .28s var(--ease),opacity .2s linear}
 html.poster-under .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
+
+/* плавен преход от постера към сайта (без да пипа изображението) */
+.poster-fade{
+  position:relative;z-index:3;
+  height:clamp(100px,15vw,220px);
+  margin-bottom:calc(-1 * clamp(50px,7vw,100px));
+  /* последният ред на постера, разпънат надолу, после избледнява */
+  background:url("../assets/img/poster-edge.png") center top / 100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 53%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 53%,rgba(0,0,0,0) 100%);
+  pointer-events:none;
+}
