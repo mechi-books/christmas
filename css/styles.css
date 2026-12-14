@@ -443,3 +443,37 @@ section[id]{scroll-margin-top:calc(var(--bar) + 12px)}
   width:100%;height:100%;
   border:0;
 }
+
+/* ---------- постер (горен блок) ---------- */
+.poster-wrap{position:relative;background:#dceefa;line-height:0}
+.poster-wrap picture{display:block}
+.poster{display:block;width:100%;height:auto}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.flake{
+  position:absolute;top:-30px;color:#fff;text-shadow:0 0 5px #78a9cf;
+  opacity:.85;animation:fall linear infinite;
+}
+.flake:nth-child(1){left:8%;font-size:17px;animation-duration:17s}
+.flake:nth-child(2){left:27%;font-size:13px;animation-duration:22s;animation-delay:-7s}
+.flake:nth-child(3){left:51%;font-size:19px;animation-duration:19s;animation-delay:-11s}
+.flake:nth-child(4){left:74%;font-size:14px;animation-duration:24s;animation-delay:-5s}
+.flake:nth-child(5){left:91%;font-size:18px;animation-duration:20s;animation-delay:-13s}
+@keyframes fall{to{top:calc(100% + 30px);transform:rotate(300deg)}}
+/* прозрачна зона върху нарисувания бутон */
+.hotspot{
+  position:absolute;left:27%;top:76.5%;width:48%;height:7.4%;
+  border-radius:50px;display:block;cursor:pointer;
+  transition:box-shadow .2s ease;
+}
+.hotspot:hover{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 26px rgba(255,255,255,.6)}
+.hotspot:focus{outline:4px solid #fff;outline-offset:3px}
+@media (max-width:650px){
+  .hotspot{left:25%;top:78%;width:53%;height:8%}
+}
+@media (prefers-reduced-motion:reduce){
+  .flake{animation:none}
+}
+
+/* докато постерът е на екрана, фиксираната лента не му пречи */
+.topbar{transition:background .3s var(--ease),box-shadow .3s var(--ease),backdrop-filter .3s,transform .28s var(--ease),opacity .2s linear}
+html.poster-under .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
