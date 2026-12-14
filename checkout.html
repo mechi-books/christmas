@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заявка за коледния комплект „Весели празници“ — Мечи за приятели</title>
+<meta name="description" content="Заявете коледния подаръчен комплект „Весели празници“ — 5 изненади в една кутия за деца от 4 до 11 години. Отговаряме същия ден.">
+<meta name="theme-color" content="#eaf3fd">
+<meta name="robots" content="noindex,follow">
+
+<link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preload" href="assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/fon2.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+/* =========================================================
+   Заявка / checkout — в стила на фунията
+   ========================================================= */
+html{background:#dceefa}
+body{background:transparent}
+/* заглавие: 22px, независимо от кеша на styles.css */
+.brand__txt b{font-size:22px}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:#dceefa url("assets/img/fon2.webp") center/cover no-repeat;
+}
+
+/* ---------- герой ---------- */
+.co-hero{
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  padding:calc(var(--bar) + 48px) 20px 44px;
+}
+.co-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(62% 70% at 50% 30%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 80%);
+}
+.co-hero__in{width:min(100%,760px);margin-inline:auto}
+.co-hero__title{
+  font-size:clamp(27px,4.2vw,46px);font-weight:800;line-height:1.05;color:var(--navy);
+  margin:0 0 14px;text-wrap:balance;text-shadow:0 2px 16px rgba(255,255,255,.8);
+}
+.co-hero__title em{font-style:normal;color:var(--red)}
+.co-hero__sub{
+  margin:0 auto;max-width:580px;
+  font-size:clamp(14.5px,1.5vw,18px);line-height:1.6;color:#2c5178;text-wrap:pretty;
+}
+.co-hero__price{
+  margin:18px 0 0;font-family:var(--display);
+  font-size:clamp(13px,1.25vw,15px);font-weight:600;color:#3b6489;
+}
+.co-hero__price b{color:var(--red);font-weight:800}
+
+/* ---------- основна част ---------- */
+.co-main{padding:clamp(28px,3.6vw,46px) 0 clamp(46px,5vw,76px)}
+.co-grid{display:grid;gap:20px;align-items:start}
+@media (min-width:900px){
+  .co-grid{grid-template-columns:minmax(0,1.32fr) minmax(320px,.68fr);gap:24px}
+}
+
+.co-card{
+  background:#fff;border:1px solid rgba(18,60,107,.08);
+  border-radius:26px;padding:clamp(20px,2.4vw,32px);
+  box-shadow:0 32px 64px -48px rgba(9,40,78,.9);
+}
+.co-card__title{
+  font-size:clamp(19px,2vw,24px);font-weight:800;letter-spacing:-.02em;color:var(--navy);
+  margin:0 0 6px;
+}
+.co-card__sub{margin:0 0 20px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+/* ---------- форма ---------- */
+.co-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.co-field{display:flex;flex-direction:column}
+.co-field.wide{grid-column:1/-1}
+.co-field label{
+  font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.01em;
+  color:var(--navy);margin-bottom:6px;
+}
+.req{color:var(--red);margin-left:2px}
+.co-field input[type="text"],
+.co-field input[type="tel"],
+.co-field input[type="email"],
+.co-field input[type="number"],
+.co-field input[type="date"],
+.co-field textarea{
+  width:100%;padding:12px 14px;border:1.5px solid rgba(18,60,107,.18);border-radius:12px;
+  background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.35;
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.co-field textarea{resize:vertical;min-height:86px}
+.co-field input::placeholder,
+.co-field textarea::placeholder{color:#8ea7bf}
+.co-field input:focus,
+.co-field textarea:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(217,164,65,.2);
+}
+.co-field input:user-invalid{border-color:var(--red)}
+
+.co-check{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:14px 16px;border:1.5px solid rgba(18,60,107,.12);border-radius:14px;
+  background:#f7fbff;cursor:pointer;
+}
+.co-check input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--red);flex:0 0 auto}
+.co-check span{font-size:13.5px;line-height:1.5;color:#33587e}
+
+.co-actions{margin-top:18px}
+.co-submit{
+  width:100%;padding:17px 26px;border:2px solid var(--gold-2);
+  font-size:clamp(15px,1.5vw,18px);
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+}
+.co-submit[disabled]{opacity:.65;cursor:default;transform:none;filter:none}
+.co-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#6b86a3;text-align:center}
+
+.co-status{
+  margin:14px 0 0;padding:12px 14px;border-radius:12px;text-align:center;
+  font-size:14px;font-weight:600;line-height:1.5;
+}
+.co-status:empty{display:none}
+.co-status.is-busy{background:#fff7e0;color:#8a6410}
+.co-status.is-ok{background:#e8f7ee;color:#17693a;border:1px solid rgba(31,138,76,.25)}
+.co-status.is-err{background:#fdeced;color:#a51624;border:1px solid rgba(200,16,46,.2)}
+.co-status a{color:inherit;font-weight:700}
+
+/* ---------- обобщение ---------- */
+.co-sum{position:sticky;top:calc(var(--bar) + 16px)}
+.co-sum__pic{
+  width:70%;max-width:230px;height:auto;margin:0 auto 14px;
+  filter:drop-shadow(0 18px 22px rgba(10,45,85,.25));
+}
+.co-sum h3{
+  margin:0 0 12px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--navy);text-align:center;
+}
+.co-sum__list{display:grid;gap:8px;margin:0 0 18px}
+.co-sum__list li{
+  position:relative;padding-left:24px;font-size:13.5px;line-height:1.45;color:#3f6489;
+}
+.co-sum__list li::before{
+  content:"";position:absolute;left:2px;top:.5em;width:.55em;height:.3em;
+  border-left:2px solid var(--green);border-bottom:2px solid var(--green);
+  transform:rotate(-45deg);
+}
+.co-sum__rows{
+  border-top:1px dashed rgba(18,60,107,.18);padding-top:14px;display:grid;gap:8px;
+  font-family:var(--display);
+}
+.co-sum__row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#3f6489}
+.co-sum__row b{font-weight:700;color:var(--navy)}
+.co-sum__total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-top:4px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#c2142f,#a30d24 55%,#7d0819);color:#fff;
+}
+.co-sum__total span{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#ffd9de}
+.co-sum__total b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.co-sum__hint{
+  margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#6b86a3;text-align:center;
+}
+.co-sum__hint b{color:var(--red);font-weight:800}
+.co-sum__note{
+  margin:12px 0 0;font-size:12px;line-height:1.5;color:#8ea7bf;text-align:center;
+}
+
+/* ---------- какво има в кутията ---------- */
+.co-kit{padding:clamp(44px,5vw,74px) 0}
+.co-kitgrid{display:grid;gap:14px;margin:0}
+@media (min-width:620px){.co-kitgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.co-kitgrid{grid-template-columns:repeat(3,1fr)}}
+.co-item{
+  display:flex;gap:14px;align-items:center;
+  padding:14px 16px;background:#fff;border:1px solid rgba(18,60,107,.07);border-radius:20px;
+  box-shadow:0 22px 44px -40px rgba(9,40,78,.85);
+}
+.co-item__pic{width:62px;height:62px;flex:0 0 auto;display:grid;place-items:center}
+.co-item__pic img{max-width:100%;max-height:100%;width:auto;height:auto;filter:drop-shadow(0 8px 12px rgba(10,45,85,.22))}
+.co-item b{display:block;font-family:var(--display);font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--navy);margin:0 0 3px}
+.co-item span{display:block;font-size:12.5px;line-height:1.45;color:var(--muted)}
+
+.co-dev{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.co-dev li{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;background:#fff;
+  border:1px solid rgba(18,60,107,.1);
+  font-family:var(--display);font-size:13px;font-weight:600;color:#33587e;
+}
+.co-dev li::before{content:"✓";color:var(--green);font-weight:800}
+.co-dev__note{margin:14px 0 0;text-align:center;font-family:var(--display);font-size:13px;font-weight:700;color:var(--navy)}
+
+/* ---------- FAQ ---------- */
+.co-faq{padding:clamp(44px,5vw,74px) 0 clamp(50px,6vw,80px)}
+.co-faq .faq__list{max-width:800px}
+
+/* ---------- footer ---------- */
+/* Бял кръг зад логото — на тъмния фон иначе не се вижда */
+.footer__logo{
+  display:grid;place-items:center;flex:0 0 auto;
+  width:74px;height:74px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 5px rgba(255,255,255,.08);
+}
+.footer__logo img{width:50px;height:auto}
+.footer{margin-top:0}
+
+.co-back__s{display:none}
+
+@media (max-width:620px){
+  .brand__txt{display:none}
+  .co-back__l{display:none}
+  .co-back__s{display:inline}
+  .co-hero{padding-left:16px;padding-right:16px}
+  .co-fields{grid-template-columns:1fr}
+  .co-field.wide{grid-column:auto}
+  .co-sum{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html" aria-label="Мечи за приятели">
+      <img src="assets/img/logo.webp" width="240" height="236" alt="">
+      <span class="brand__txt"><b>Мечи за приятели</b></span>
+    </a>
+    <nav class="topbar__nav">
+      <a class="btn btn--ghost btn--sm co-back" href="index.html">
+        <span class="co-back__l">← Обратно към сайта</span>
+        <span class="co-back__s">← Сайт</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="co-hero">
+    <div class="co-hero__in">
+      <p class="pill"><span class="pill__dot"></span>Заявка · отговаряме същия ден</p>
+      <h1 class="co-hero__title">Заявете коледните <em>подаръци</em></h1>
+      <p class="co-hero__sub">
+        Попълнете формата и ще се свържем с вас, за да уточним заявката.
+        Комплектът е 5 изненади в една кутия за деца от 4 до 11 години.
+      </p>
+      <p class="co-hero__price"><b>16 €</b> за комплект <span>·</span> <b>10 €</b> при 20+ комплекта</p>
+    </div>
+  </section>
+
+  <!-- ============ ФОРМА + ОБОБЩЕНИЕ ============ -->
+  <section class="co-main" id="zayavka">
+    <div class="wrap co-grid">
+
+      <form class="co-card" id="order" novalidate>
+        <h2 class="co-card__title">Данни за заявката</h2>
+        <p class="co-card__sub">Полетата с <span class="req">*</span> са задължителни.</p>
+
+        <div class="co-fields">
+          <div class="co-field">
+            <label for="f-org">Училище / детска градина <span class="req">*</span></label>
+            <input id="f-org" name="organization" type="text" required placeholder="Име на организацията" autocomplete="organization">
+          </div>
+          <div class="co-field">
+            <label for="f-contact">Лице за контакт <span class="req">*</span></label>
+            <input id="f-contact" name="contact" type="text" required placeholder="Име и фамилия" autocomplete="name">
+          </div>
+          <div class="co-field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="Телефон за връзка" autocomplete="tel">
+          </div>
+          <div class="co-field">
+            <label for="f-email">Имейл <span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" required placeholder="Електронна поща" autocomplete="email">
+          </div>
+          <div class="co-field">
+            <label for="f-qty">Брой комплекти <span class="req">*</span></label>
+            <input id="f-qty" name="quantity" type="number" min="1" step="1" required placeholder="Количество" inputmode="numeric">
+          </div>
+          <div class="co-field">
+            <label for="f-date">Желана дата на доставка</label>
+            <input id="f-date" name="date" type="date">
+          </div>
+          <div class="co-field wide">
+            <label for="f-address">Адрес за доставка</label>
+            <input id="f-address" name="address" type="text" placeholder="Град, улица, номер" autocomplete="street-address">
+          </div>
+
+          <label class="co-check wide">
+            <input name="no_call" type="checkbox">
+            <span>Не желая телефонно обаждане за потвърждение. Моля, свържете се с мен по имейл.</span>
+          </label>
+
+          <div class="co-field wide">
+            <label for="f-notes">Допълнителна информация</label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder="По желание"></textarea>
+          </div>
+        </div>
+
+        <div class="co-actions">
+          <button class="btn btn--cta co-submit" type="submit" id="submitBtn">
+            Изпрати заявката
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="co-note">Плащане при получаване на доставката · без предплащане</p>
+          <p class="co-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside class="co-sum" aria-label="Обобщение на заявката">
+        <div class="co-card">
+          <img class="co-sum__pic" src="assets/img/complekt.webp" width="942" height="1132" alt="Кутията на коледния подаръчен комплект „Весели празници“">
+          <h3>Коледен комплект „Весели празници“</h3>
+          <ul class="co-sum__list">
+            <li>„Коледата оцвети“ — книжка със стикери</li>
+            <li>„Тръгна Мечо за елхичка“ — стихотворна приказка</li>
+            <li>Сглобяем 3D модел на Рождеството</li>
+            <li>Пъзел на Дядо Коледа — 20 части</li>
+            <li>Линийка и две картички</li>
+            <li>4 котета за сглобяване и украса на елхата</li>
+          </ul>
+
+          <div class="co-sum__rows">
+            <div class="co-sum__row"><span>Един комплект</span><b id="sumUnit">16 €</b></div>
+            <div class="co-sum__row"><span>Количество</span><b id="sumQty">—</b></div>
+          </div>
+          <div class="co-sum__total">
+            <span>Общо</span>
+            <b id="sumTotal">—</b>
+          </div>
+          <p class="co-sum__hint" id="sumHint">Въведи количество, за да видиш цената.</p>
+          <p class="co-sum__note">Цената е с включен ДДС. При 20 и повече комплекта — 10 € за брой.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ============ КАКВО ИМА В КУТИЯТА ============ -->
+  <section class="co-kit">
+    <div class="wrap">
+      <p class="eyebrow"><span></span>В кутията</p>
+      <h2 class="h2">Какво получава <em>всяко дете</em></h2>
+
+      <ul class="co-kitgrid">
+        <li class="co-item reveal">
+          <div class="co-item__pic"><img src="assets/img/kniga1.webp" width="597" height="801" alt="" loading="lazy"></div>
+          <div><b>„Коледата оцвети“</b><span>Книжка със стикери, стихотворения, картинки за оцветяване и забавни задачки.</span></div>
+        </li>
+        <li class="co-item reveal">
+          <div class="co-item__pic"><img src="assets/img/kniga2.webp" width="599" height="797" alt="" loading="lazy"></div>
+          <div><b>„Тръгна Мечо за елхичка“</b><span>Стихотворна приказка с картинки за оцветяване, стикери и забавни задачки.</span></div>
+        </li>
+        <li class="co-item reveal">
+          <div class="co-item__pic"><img src="assets/img/scena.webp" width="775" height="648" alt="" loading="lazy"></div>
+          <div><b>Сглобяем 3D модел</b><span>Със сцената на Рождество Христово — остава като украса.</span></div>
+        </li>
+        <li class="co-item reveal">
+          <div class="co-item__pic"><img src="assets/img/puzel.webp" width="720" height="752" alt="" loading="lazy"></div>
+          <div><b>Пъзел на Дядо Коледа</b><span>20 части — 15–20 минути занимание.</span></div>
+        </li>
+        <li class="co-item reveal">
+          <div class="co-item__pic"><img src="assets/img/kartichka1.webp" width="358" height="335" alt="" loading="lazy"></div>
+          <div><b>Две картички</b><span>За мама, баба или учителка — детето ги пише само.</span></div>
+        </li>
+        <li class="co-item reveal">
+          <div class="co-item__pic"><img src="assets/img/ruler.webp" width="1653" height="245" alt="" loading="lazy"></div>
+          <div><b>Линийка + 4 котета</b><span>Празнична линийка и 4 котета за изрязване и сглобяване.</span></div>
+        </li>
+      </ul>
+
+      <ul class="co-dev">
+        <li class="reveal">Фината моторика и творческите умения</li>
+        <li class="reveal">Концентрацията и логическото мислене</li>
+        <li class="reveal">Любовта към четенето и традициите</li>
+      </ul>
+      <p class="co-dev__note">Подходящ за деца от 4 до 10 години.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="co-faq faq">
+    <div class="wrap">
+      <p class="eyebrow"><span></span>Въпроси</p>
+      <h2 class="h2">Преди да <em>поръчаш</em></h2>
+
+      <div class="faq__list">
+        <details class="reveal">
+          <summary>За кого е подходящ комплектът?</summary>
+          <p>За родители, училища, детски градини и образователни центрове. Подходящ е за деца от 4 до 10 години.</p>
+        </details>
+        <details class="reveal">
+          <summary>Каква е цената?</summary>
+          <p>16 € за комплект, а при поръчка на 20 и повече броя — 10 € за брой. Цената е с включен ДДС.</p>
+        </details>
+        <details class="reveal">
+          <summary>Кога да направим заявка?</summary>
+          <p>Заявки се приемат поне 3 дни преди желаната дата на доставка.</p>
+        </details>
+        <details class="reveal">
+          <summary>Как се заплаща?</summary>
+          <p>Плащане при получаване на доставката.</p>
+        </details>
+        <details class="reveal">
+          <summary>Колко време отнема изпълнението?</summary>
+          <p>До 3 работни дни след приемане на заявката.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__logo">
+          <img src="assets/img/logo.webp" width="240" height="236" alt="Мечи за приятели" loading="lazy">
+        </span>
+        <div>
+          <b>Издателство „Мечи за приятели“</b>
+          <p>Коледен подаръчен комплект „Весели празници“ · за деца от 4 до 11 години</p>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Правна информация">
+        <a href="#">Общи условия</a>
+        <a href="#">Политика за поверителност</a>
+        <a href="#">Условия за доставка</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__contacts">
+        <a href="tel:+359888727199">0888 72 71 99</a>
+        <a href="tel:+359887751199">0887 75 11 99</a>
+        <a href="mailto:mechi.bear@abv.bg">mechi.bear@abv.bg</a>
+      </div>
+      <p class="footer__copy">© <span id="year">2026</span> Мечи за приятели. Всички права запазени.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var bar = document.getElementById('topbar');
+  var onScroll = function () { bar.classList.toggle('is-scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- обобщение / цени ---------- */
+  var CO = 16;          // редовна цена
+  var CO_BULK = 10;     // при 20+ комплекта
+  var BULK_FROM = 20;
+
+  var form = document.getElementById('order');
+  var statusEl = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('submitBtn');
+  var qtyInput = form.elements.quantity;
+
+  var sumUnit = document.getElementById('sumUnit');
+  var sumQty = document.getElementById('sumQty');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumHint = document.getElementById('sumHint');
+
+  function updateSummary() {
+    var q = parseInt(qtyInput.value, 10);
+    var unit = (q >= BULK_FROM) ? CO_BULK : CO;
+
+    sumUnit.textContent = unit + ' €';
+
+    if (!q || q < 1) {
+      sumQty.textContent = '—';
+      sumTotal.textContent = '—';
+      sumHint.innerHTML = 'Въведи количество, за да видиш цената.';
+      return;
+    }
+
+    sumQty.textContent = q + (q === 1 ? ' комплект' : ' комплекта');
+    sumTotal.textContent = (q * unit) + ' €';
+
+    if (unit === CO_BULK) {
+      sumHint.innerHTML = 'Отстъпката е активна — <b>' + CO_BULK + ' €</b> за брой.';
+    } else {
+      var left = BULK_FROM - q;
+      sumHint.innerHTML = 'Още <b>' + left + '</b> ' + (left === 1 ? 'комплект' : 'комплекта') +
+        ' до цена <b>' + CO_BULK + ' €</b> за брой.';
+    }
+  }
+
+  qtyInput.addEventListener('input', updateSummary);
+  updateSummary();
+
+  /* ---------- дата: най-малко 4 дни напред ---------- */
+  var dateInput = form.elements.date;
+  if (dateInput) {
+    var d = new Date();
+    d.setDate(d.getDate() + 4);
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    dateInput.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  /* ---------- изпращане ---------- */
+  /* Заявките се изпращат през Google Apps Script към mechi.books.1@gmail.com.
+     URL-ът е deployment на скрипта в apps-script/Code.gs. */
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxof7LY7PEpopIwo7QkKIY72iMMfOxl4zEPC4VEa_IpQ_vQZ1Em9QinaAblpe2De-cL/exec';
+  var LABELS = {
+    organization: 'Училище / детска градина',
+    contact: 'Лице за контакт',
+    phone: 'Телефон',
+    email: 'Имейл',
+    quantity: 'Брой комплекти',
+    date: 'Желана дата на доставка',
+    address: 'Адрес за доставка',
+    notes: 'Допълнителна информация'
+  };
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'co-status' + (kind ? ' is-' + kind : '');
+  }
+
+  function requestText(fields) {
+    return Object.keys(fields).map(function (k) { return k + ': ' + fields[k]; }).join('\n');
+  }
+
+  function sendRequest(subject, fields) {
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ __subject: subject }, fields))
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    /* показваме родните съобщения за задължителните полета */
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var data = new FormData(form);
+    var org = data.get('organization') || 'без организация';
+    var fields = {};
+
+    for (var pair of data.entries()) {
+      if (pair[0] === 'no_call') continue;
+      if (String(pair[1]).trim() !== '') fields[LABELS[pair[0]] || pair[0]] = pair[1];
+    }
+    fields['Без телефонно обаждане'] = form.elements.no_call.checked
+      ? 'да, свържете се по имейл'
+      : 'не';
+
+    var subject = 'Заявка за коледен комплект — ' + org;
+
+    submitBtn.disabled = true;
+    setStatus('Изпращаме заявката…', 'busy');
+
+    sendRequest(subject, fields).then(function () {
+      setStatus('Благодарим! Заявката е изпратена. Ще се свържем с вас, за да я потвърдим.', 'ok');
+      form.reset();
+      updateSummary();
+      submitBtn.disabled = false;
+    }).catch(function () {
+      var mail = 'mailto:mechi.books.1@gmail.com?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(requestText(fields));
+      statusEl.className = 'co-status is-err';
+      statusEl.textContent = 'Заявката не беше изпратена. Опитайте отново или ';
+      var link = document.createElement('a');
+      link.href = mail;
+      link.textContent = 'изпратете я по имейл';
+      statusEl.append(link, '.');
+      submitBtn.disabled = false;
+    });
+  });
+
+  /* ---------- появяване при скрол ---------- */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
