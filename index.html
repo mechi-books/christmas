@@ -36,9 +36,6 @@
         <source srcset="assets/img/poster.webp" type="image/webp">
         <img class="poster" src="assets/img/poster.jpg" width="1290" height="3248" alt="Коледен подаръчен комплект „Весели празници“ — 5 изненади в една кутия" fetchpriority="high">
       </picture>
-      <div class="snow" aria-hidden="true">
-        <span class="flake">❄</span><span class="flake">❅</span><span class="flake">❄</span><span class="flake">❅</span><span class="flake">❄</span>
-      </div>
       <a class="hotspot" href="checkout.html" aria-label="Поръчай комплекта" title="Поръчай комплекта"></a>
     </section>
 
@@ -347,5 +344,28 @@
 })();
 </script>
 
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <script>
+    (function () {
+      var host = document.getElementById('snow');
+      if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    
+      var glyphs = ['❄', '❅', '❆'];
+      var count = Math.max(24, Math.min(60, Math.round(window.innerWidth / 26)));
+    
+      for (var i = 0; i < count; i++) {
+        var f = document.createElement('span');
+        f.className = 'flake';
+        f.textContent = glyphs[i % glyphs.length];
+        f.style.left = (Math.random() * 100).toFixed(2) + '%';
+        f.style.fontSize = (10 + Math.random() * 16).toFixed(1) + 'px';
+        f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+        f.style.animationDuration = (9 + Math.random() * 13).toFixed(2) + 's';
+        f.style.animationDelay = (-Math.random() * 22).toFixed(2) + 's';
+        f.style.setProperty('--drift', ((Math.random() * 2 - 1) * 80).toFixed(0) + 'px');
+        host.appendChild(f);
+      }
+    })();
+    </script>
     </body>
   </html>
