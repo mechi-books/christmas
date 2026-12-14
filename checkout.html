@@ -242,7 +242,6 @@ body::before{
 
   <!-- ============ HERO ============ -->
   <section class="co-hero">
-    <div class="snow" aria-hidden="true"></div>
     <div class="co-hero__in">
       <p class="pill"><span class="pill__dot"></span>Заявка · отговаряме същия ден</p>
       <h1 class="co-hero__title">Заявете коледните <em>подаръци</em></h1>
@@ -256,7 +255,6 @@ body::before{
 
   <!-- ============ ФОРМА + ОБОБЩЕНИЕ ============ -->
   <section class="co-main" id="zayavka">
-    <div class="snow" aria-hidden="true"></div>
     <div class="wrap co-grid">
 
       <form class="co-card" id="order" novalidate>
@@ -345,7 +343,6 @@ body::before{
 
   <!-- ============ КАКВО ИМА В КУТИЯТА ============ -->
   <section class="co-kit">
-    <div class="snow" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow"><span></span>В кутията</p>
       <h2 class="h2">Какво получава <em>всяко дете</em></h2>
@@ -388,7 +385,6 @@ body::before{
 
   <!-- ============ FAQ ============ -->
   <section class="co-faq faq">
-    <div class="snow" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow"><span></span>Въпроси</p>
       <h2 class="h2">Преди да <em>поръчаш</em></h2>
@@ -421,7 +417,6 @@ body::before{
 </main>
 
 <footer class="footer">
-  <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
@@ -603,6 +598,8 @@ body::before{
   }
 })();
 </script>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
 <script>
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -616,7 +613,9 @@ body::before{
       var h = host.offsetHeight;
       if (!h) return;
       host.style.setProperty('--fall', (h + 80) + 'px');
-      var count = Math.max(4, Math.min(12, Math.round(host.clientWidth / 150)));
+      var count = host.id === 'snow'
+        ? Math.max(16, Math.min(36, Math.round(host.clientWidth / 40)))
+        : Math.max(4, Math.min(12, Math.round(host.clientWidth / 150)));
       for (var i = 0; i < count; i++) {
         var f = document.createElement('span');
         f.className = 'flake';
