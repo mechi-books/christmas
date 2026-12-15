@@ -249,7 +249,7 @@ body::before{
         Попълнете формата и ще се свържем с вас, за да уточним заявката.
         Комплектът е 5 изненади в една кутия за деца от 4 до 11 години.
       </p>
-      <p class="co-hero__price"><b>16 €</b> за комплект <span>·</span> <b>10 €</b> при 20+ комплекта</p>
+      <p class="co-hero__price"><b>12,60 €</b> за комплект <span>·</span> <b>10 €</b> при 20+ комплекта</p>
     </div>
   </section>
 
@@ -326,7 +326,7 @@ body::before{
           </ul>
 
           <div class="co-sum__rows">
-            <div class="co-sum__row"><span>Един комплект</span><b id="sumUnit">16 €</b></div>
+            <div class="co-sum__row"><span>Един комплект</span><b id="sumUnit">12,60 €</b></div>
             <div class="co-sum__row"><span>Количество</span><b id="sumQty">—</b></div>
           </div>
           <div class="co-sum__total">
@@ -396,7 +396,7 @@ body::before{
         </details>
         <details class="reveal">
           <summary>Каква е цената?</summary>
-          <p>16 € за комплект, а при поръчка на 20 и повече броя — 10 € за брой. Цената е с включен ДДС.</p>
+          <p>12,60 € за комплект, а при поръчка на 20 и повече броя — 10 € за брой. Цената е с включен ДДС.</p>
         </details>
         <details class="reveal">
           <summary>Кога да направим заявка?</summary>
@@ -457,7 +457,7 @@ body::before{
   onScroll();
 
   /* ---------- обобщение / цени ---------- */
-  var CO = 16;          // редовна цена
+  var CO = 12.6;        // редовна цена
   var CO_BULK = 10;     // при 20+ комплекта
   var BULK_FROM = 20;
 
@@ -471,11 +471,17 @@ body::before{
   var sumTotal = document.getElementById('sumTotal');
   var sumHint = document.getElementById('sumHint');
 
+  function euro(n) {
+    var v = Math.round(n * 100) / 100;
+    var s = (v % 1 === 0) ? String(v) : v.toFixed(2).replace('.', ',');
+    return s + ' €';
+  }
+
   function updateSummary() {
     var q = parseInt(qtyInput.value, 10);
     var unit = (q >= BULK_FROM) ? CO_BULK : CO;
 
-    sumUnit.textContent = unit + ' €';
+    sumUnit.textContent = euro(unit);
 
     if (!q || q < 1) {
       sumQty.textContent = '—';
@@ -485,14 +491,14 @@ body::before{
     }
 
     sumQty.textContent = q + (q === 1 ? ' комплект' : ' комплекта');
-    sumTotal.textContent = (q * unit) + ' €';
+    sumTotal.textContent = euro(q * unit);
 
     if (unit === CO_BULK) {
-      sumHint.innerHTML = 'Отстъпката е активна — <b>' + CO_BULK + ' €</b> за брой.';
+      sumHint.innerHTML = 'Отстъпката е активна — <b>' + euro(CO_BULK) + '</b> за брой.';
     } else {
       var left = BULK_FROM - q;
       sumHint.innerHTML = 'Още <b>' + left + '</b> ' + (left === 1 ? 'комплект' : 'комплекта') +
-        ' до цена <b>' + CO_BULK + ' €</b> за брой.';
+        ' до цена <b>' + euro(CO_BULK) + '</b> за брой.';
     }
   }
 

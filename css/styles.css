@@ -681,7 +681,7 @@ html.poster-under .topbar{transform:translateY(-110%);opacity:0;pointer-events:n
   text-shadow:0 calc(1 * var(--px)) calc(3 * var(--px)) rgba(255,255,255,.9);transform:rotate(0deg);}
 
 .poster-wrap .poster .new{
-  position:absolute;left:calc(540 * var(--px));top:calc(2757 * var(--px));width:calc(690 * var(--px));margin:0;z-index:6;
+  position:absolute;left:calc(576 * var(--px));top:calc(2757 * var(--px));width:calc(690 * var(--px));margin:0;z-index:6;
   text-align:center;
   font-family:var(--display);
   font-size:calc(35 * var(--px));font-weight:700;color:var(--red);
